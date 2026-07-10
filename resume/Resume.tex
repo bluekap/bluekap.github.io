@@ -83,41 +83,46 @@ Github: github.com/bluekap & Location: Gdańsk, Poland \\
 %-----------SKILLS-----------------
 \section{Skills Summary}
 \resumeSubHeadingListStart
-\resumeSubItem{Languages}{Python, SQL}
-\resumeSubItem{ML \& AI}{TensorFlow, Keras, Scikit-learn, LangChain, OpenCV, LLMs, RAG, Embeddings, Semantic Search, Prompt Engineering}
-\resumeSubItem{Cloud \& MLOps}{AWS (SageMaker, Bedrock, Lambda), GCP (BigQuery, Dataflow), Docker, Kubernetes, Terraform}
-\resumeSubItem{Data Platforms}{DynamoDB, BigQuery, Snowflake, Pub/Sub}
-\resumeSubItem{Tools}{Git, CI/CD, Flask, FastAPI}
+\resumeSubItem{Languages \& Tools}{Python, SQL, Git, CI/CD, Flask, FastAPI}
+\resumeSubItem{ML \& AI}{LLMs, RAG, Embeddings, Semantic Search, LangChain, Prompt Engineering, TensorFlow, Keras, Scikit-learn, OpenCV}
+\resumeSubItem{Cloud, Data \& MLOps}{AWS (SageMaker, Bedrock, Lambda), GCP (BigQuery, Dataflow), Docker, Kubernetes, Terraform, DynamoDB, Snowflake, Pub/Sub, Model Evaluation, Monitoring, Data Drift}
 \resumeSubHeadingListEnd
 
 %-----------EXPERIENCE-----------------
 \section{Experience}
 \resumeSubHeadingListStart
 
+%---- Bolt ----
+\resumeSubheading
+  {Bolt}{Warsaw, Poland}
+  {Senior ML Platform Engineer}{July 2026 -- Present}
+\resumeItemListStart
+\resumeItemListEnd
+\vspace{2pt}
+
 %---- Thomson Reuters ----
 \resumeSubheading
   {Thomson Reuters}{Gdańsk, Poland}
-  {Senior Software Engineer}{June 2022 -- Present}
+  {Lead Software Engineer}{April 2025 -- June 2026}
 \resumeItemListStart
   \resumeItem{Enterprise Generative AI Platform}
-  {Core contributor and technical lead for an enterprise-scale Generative AI platform serving \textbf{20k+ monthly users}. Took the platform from early design to production adoption across multiple internal teams.}
+  {Technical lead for a serverless GenAI platform serving \textbf{20k+ users}; architected LLM orchestration, RAG, embeddings, and semantic search for enterprise workflows. Mentored 10+ engineers on implementation.}
 
-  \resumeItemWithoutTitle
-  {Designed a scalable, serverless architecture enabling rapid onboarding of applied AI use cases, focusing on improving the quality and relevance of search results through document analysis, summarization, and workflow automation.}
+  \resumeItem{LLM Tooling \& Evaluation}
+  {Built reusable abstractions for prompt management, model selection, provider integration, and evaluation workflows across OpenAI, Anthropic Claude, Google Gemini, and open-source Llama models.}
 
-  \resumeItem{LLM Integration \& Orchestration}
-  {Integrated and standardized access to multiple LLM providers including OpenAI, Anthropic (Claude), Google Gemini, and open-source Llama models. Built abstraction layers for prompt management, model selection, and evaluation.}
-
-  \resumeItem{RAG, Embeddings \& Semantic Search}
-  {Enabled creation of robust Retrieval-Augmented Generation (RAG) pipelines utilizing embeddings-based retrieval and semantic search. Expanded retrieval capabilities to seamlessly query third-party data sources using LangChain, tool/function calling, and Model Context Protocol (MCP) concepts for structured context exchange.}
-
-  \resumeItem{Platform Data \& Search Infrastructure}
-  {Designed and optimized scalable data infrastructure for high-throughput GenAI workloads. Reduced latency and cost of the retrieval system while managing execution metadata, prompt versions, and agent state.}
-
-  \resumeItem{ML Model Monitoring}
-  {Previously led development of Model Performance and Data Drift Monitoring services within the Enterprise AI Platform, supporting \textbf{500+ users} and production ML systems.}
+  \resumeItem{AI Infrastructure \& Analysis}
+  {Designed scalable serverless architecture for rapid onboarding of AI use cases, focusing on document analysis, summarization, and workflow automation; optimized retrieval and metadata infrastructure to reduce latency and operational costs.}
 \resumeItemListEnd
-\vspace{5pt}
+
+\resumeSubheading
+  {Thomson Reuters}{Gdańsk, Poland}
+  {Senior Software Engineer}{June 2022 -- March 2025}
+\resumeItemListStart
+  \resumeItem{ML Model Monitoring}
+  {Led development of Model Performance and Data Drift Monitoring services within the Enterprise AI Platform, supporting \textbf{500+ users} and production ML systems. Built scalable services, reusable workflow components, and reliable deployment practices for internal AI teams.}
+\resumeItemListEnd
+\vspace{2pt}
 
 %---- HSBC ----
 \resumeSubheading
@@ -125,12 +130,12 @@ Github: github.com/bluekap & Location: Gdańsk, Poland \\
   {Senior Software Engineer}{July 2019 -- April 2022}
 \resumeItemListStart
   \resumeItem{Machine Learning Platform Engineering}
-  {Built an automated ML pipeline on Kubernetes to standardize model training and deployment, reducing manual effort by \textbf{90\%} and improving reproducibility across teams.}
+  {Built automated ML pipelines on Kubernetes to standardize model training and deployment, reducing manual effort by \textbf{90\%} and improving reproducibility across teams.}
 
-  \resumeItem{Cloud \& DevOps}
-  {Led GCP migration initiatives and implemented Terraform-based infrastructure pipelines, reducing deployment errors by \textbf{95\%} and saving \textbf{\$5k annually} through infrastructure optimization.}
+  \resumeItem{Cloud Infrastructure \& DevOps}
+  {Led GCP migration initiatives and implemented Terraform-based pipelines, reducing deployment errors by \textbf{95\%} and saving \textbf{\$5k annually} through infrastructure optimization.}
 \resumeItemListEnd
-\vspace{5pt}
+\vspace{2pt}
 
 %---- UST Global ----
 \resumeSubheading
@@ -168,27 +173,19 @@ Github: github.com/bluekap & Location: Gdańsk, Poland \\
 \vspace{-5pt}
 \section{Projects}
 \resumeSubHeadingListStart
-\resumeSubItem{CodeGraph - Context Engine for AI Agents}{
-Developed a CLI tool and LangChain skill that bridges the gap between large codebases and LLM context limits. Implemented AST symbol extraction, git-hash caching, and complexity analysis to generate structured architecture mappings, significantly reducing token consumption and processing time for autonomous agents. (January 2026)}
-\resumeSubItem{Automatic Sudoku Solver from Image}
-{An AI-powered web application that solves Sudoku puzzles from camera images in seconds. It uses computer vision to detect the grid and deep learning OCR to recognize digits.}
-\resumeSubItem{Algo-Practice}
-{Interactive algorithm platform for mastering pattern recognition (Sliding Window, Heaps, Binary Search, Trees) with universal templates, a live Python debugger, and dynamic visualizers. Hosted at \href{https://bluekap.github.io/Algo-Practice}{bluekap.github.io/Algo-Practice}.}
-\resumeSubItem{LLM-Router}
-{Lightweight FastAPI gateway providing a unified OpenAI-compatible API for experimenting with free-tier LLM providers. Features smart key rotation, automatic failover management, and asynchronous performance logging for personal AI projects. Hosted at \href{https://bluekap.github.io/LLM-Router}{bluekap.github.io/LLM-Router}.}
-\resumeSubItem{Faster R-CNN Visualizer}
-{Interactive high-fidelity visualization of the Faster R-CNN object detection pipeline, featuring mathematical receptive field mapping, dynamic feature activations, and animated RoI pooling. Hosted at \href{https://bluekap.github.io/Faster-RCNN-Visualizer}{bluekap.github.io/Faster-RCNN-Visualizer}.}
+\resumeSubItem{CodeGraph}{Built an interactive D3.js visualizer transforming GitHub repos into dependency graphs; implemented AST parsing and NetworkX complexity metrics to help agents and developers reason over large codebases within LLM context limits. (Jan 2026)}
+\resumeSubItem{LLM Router}{Lightweight FastAPI gateway providing a unified OpenAI-compatible API for multi-LLM experimentation; features smart key rotation, LRU-based routing, automatic failover, and async performance logging. \href{https://bluekap.github.io/LLM-Router}{bluekap.github.io/LLM-Router}}
+\resumeSubItem{Algo-Practice}{Interactive platform for mastering DSA patterns with a live Python debugger and real-time visualizers (Trees, Graphs, DP); helps developers build intuition through universal templates. \href{https://bluekap.github.io/Algo-Practice}{bluekap.github.io/Algo-Practice}}
+\resumeSubItem{Snap Sudoku Solver}{Developed an AI-powered web app solving puzzles from camera images in seconds using OpenCV and deep learning OCR; features automated grid rectification, noise filtering, and handwritten digit recognition.}
+\resumeSubItem{Faster R-CNN Visualizer}{High-fidelity CV education tool visualizing object detection pipelines, featuring interactive receptive field mapping, dynamic feature activations, and GSAP-powered transitions. \href{https://bluekap.github.io/Faster-RCNN-Visualizer}{bluekap.github.io/Faster-RCNN-Visualizer}}
 \vspace{2pt}
+\resumeSubHeadingListEnd
 
 
 %-----------CERTIFICATIONS-----------------
 \vspace{-5pt}
 \section{Professional Certifications}
 \resumeSubHeadingListStart
-\resumeSubItem{AWS}{Developer Associate (2022)}
-\resumeSubItem{Google Cloud Platform}{Professional Data Engineer (2021)}
-\resumeSubItem{TensorFlow}{TensorFlow Developer Certificate (2021)}
-\resumeSubItem{Google Cloud Platform}{Associate Cloud Engineer (2020)}
-\resumeSubHeadingListEnd
+\resumeSubItem{Certifications}{AWS Developer Associate (2022), GCP Professional Data Engineer (2021), TensorFlow Developer Certificate (2021), GCP Associate Cloud Engineer (2020)}
 \resumeSubHeadingListEnd
 \end{document}

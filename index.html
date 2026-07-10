@@ -3,8 +3,9 @@
 
 <head>
     <meta charset="utf-8">
-    <title>Vaibhav Goswami | AI & Cloud Engineer</title>
+    <title>Vaibhav Goswami | Senior ML Platform Engineer</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" type="image/png" href="favicon.png">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -260,55 +261,400 @@
             background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.2), transparent);
             margin: 4rem 0;
         }
+
+        /* 2026 visual refresh: ML systems cockpit */
+        :root {
+            --ink: #080c13;
+            --panel: #0c131a;
+            --panel-strong: #111a22;
+            --acid: #64e3c0;
+            --acid-soft: #b8f5e4;
+            --paper: #f2f6f5;
+            --muted: #9aa8a6;
+            --line: rgba(100, 227, 192, 0.2);
+            --glass-bg: rgba(12, 19, 26, 0.82);
+            --glass-border: rgba(255, 255, 255, 0.08);
+        }
+
+        body {
+            background:
+                radial-gradient(circle at 70% 8%, rgba(100, 227, 192, 0.09), transparent 28rem),
+                var(--ink) !important;
+            background-color: var(--ink) !important;
+            color: var(--paper);
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: -1;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+            background-size: 42px 42px;
+            mask-image: linear-gradient(to bottom, black, transparent 80%);
+        }
+
+        .site-nav {
+            position: fixed;
+            top: 1.25rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 50;
+            width: min(94%, 1120px);
+            background: rgba(8, 12, 19, 0.78);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 999px;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: 0 14px 45px rgba(0, 0, 0, 0.35);
+        }
+
+        .nav-mark {
+            width: 2rem;
+            height: 2rem;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: var(--acid);
+            color: var(--ink);
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
+        }
+
+        .nav-link {
+            color: #b6c0b8;
+            font-size: 0.82rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            transition: color 180ms ease;
+        }
+
+        .nav-link:hover { color: var(--acid); }
+
+        .gradient-bg {
+            background: transparent;
+            min-height: 100vh;
+        }
+
+        .gradient-bg::before,
+        .gradient-bg::after { display: none; }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.25fr) minmax(300px, 0.75fr);
+            gap: clamp(3rem, 7vw, 7rem);
+            align-items: center;
+            width: min(1180px, calc(100% - 3rem));
+            margin: 0 auto;
+            padding: 10rem 0 6rem;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.65rem;
+            color: var(--acid-soft);
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+        }
+
+        .status-dot {
+            width: 0.55rem;
+            height: 0.55rem;
+            border-radius: 50%;
+            background: var(--acid);
+            box-shadow: 0 0 0 5px rgba(100, 227, 192, 0.12), 0 0 22px rgba(100, 227, 192, 0.6);
+            animation: statusPulse 2.4s ease-in-out infinite;
+        }
+
+        @keyframes statusPulse {
+            50% { box-shadow: 0 0 0 10px rgba(100, 227, 192, 0), 0 0 28px rgba(100, 227, 192, 0.65); }
+        }
+
+        .hero-title {
+            font-size: clamp(4.5rem, 10.5vw, 9.5rem);
+            line-height: 0.79;
+            letter-spacing: -0.07em;
+            margin: 2rem 0 2.2rem;
+        }
+
+        .hero-title span {
+            display: block;
+            color: var(--acid);
+            margin-left: clamp(1rem, 7vw, 7rem);
+        }
+
+        .hero-role {
+            min-height: 2.5rem;
+            color: #cbd3cc;
+            font-family: 'Outfit', sans-serif;
+            font-size: clamp(1.25rem, 2.5vw, 2rem);
+            font-weight: 400;
+        }
+
+        .hero-summary {
+            max-width: 37rem;
+            color: var(--muted);
+            font-size: 1.06rem;
+            line-height: 1.8;
+        }
+
+        .hero-summary strong { color: var(--paper); font-weight: 500; }
+
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 2rem; }
+
+        .primary-cta,
+        .secondary-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.65rem;
+            padding: 0.9rem 1.25rem;
+            border-radius: 999px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: transform 180ms ease, background 180ms ease, border-color 180ms ease;
+        }
+
+        .primary-cta { background: var(--acid); color: var(--ink); }
+        .secondary-cta { border: 1px solid rgba(255, 255, 255, 0.15); color: var(--paper); }
+        .primary-cta:hover, .secondary-cta:hover { transform: translateY(-3px); }
+        .secondary-cta:hover { border-color: var(--acid); color: var(--acid); }
+
+        .profile-stage {
+            position: relative;
+            padding: 1rem;
+            isolation: isolate;
+        }
+
+        .profile-frame {
+            position: relative;
+            aspect-ratio: 4 / 5;
+            overflow: hidden;
+            border-radius: 1.5rem;
+            border: 1px solid rgba(100, 227, 192, 0.35);
+            background: var(--panel);
+            box-shadow: 2rem 2rem 0 rgba(100, 227, 192, 0.055), 0 35px 80px rgba(0, 0, 0, 0.48);
+            transform: rotate(2deg);
+        }
+
+        .profile-frame img { width: 100%; height: 100%; object-fit: cover; filter: saturate(0.82) contrast(1.03); }
+
+        .profile-frame::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(8, 12, 19, 0.48), transparent 52%);
+            pointer-events: none;
+        }
+
+        .floating-label {
+            position: absolute;
+            z-index: 3;
+            padding: 0.7rem 0.9rem;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: rgba(8, 12, 19, 0.88);
+            backdrop-filter: blur(16px);
+            border-radius: 0.8rem;
+            color: #ced7d0;
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 0.72rem;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+        }
+
+        .floating-label strong { display: block; margin-top: 0.25rem; color: var(--acid); font-size: 0.8rem; }
+        .label-one { top: 7%; right: -1rem; }
+        .label-two { bottom: 7%; left: -1rem; }
+
+        .signal-line {
+            position: absolute;
+            z-index: -1;
+            inset: -2rem;
+            border: 1px dashed rgba(100, 227, 192, 0.28);
+            border-radius: 2.5rem;
+            transform: rotate(-3deg);
+        }
+
+        .hero-metrics {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1px;
+            max-width: 42rem;
+            margin-top: 3.2rem;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 1rem;
+            overflow: hidden;
+        }
+
+        .metric { padding: 1rem 1.1rem; background: rgba(11, 18, 25, 0.94); }
+        .metric strong { display: block; color: var(--paper); font-family: 'Outfit', sans-serif; font-size: 1.25rem; }
+        .metric span { color: #748078; font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; }
+
+        .bg-glass {
+            background: linear-gradient(145deg, rgba(16, 25, 33, 0.94), rgba(10, 16, 23, 0.94));
+            border-color: rgba(255, 255, 255, 0.08);
+            border-radius: 1.25rem !important;
+            box-shadow: 0 18px 60px rgba(0, 0, 0, 0.22);
+        }
+
+        .bg-glass:hover {
+            border-color: rgba(100, 227, 192, 0.32);
+            background: linear-gradient(145deg, rgba(19, 30, 39, 0.97), rgba(12, 20, 28, 0.96));
+            box-shadow: 0 22px 70px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(100, 227, 192, 0.06);
+        }
+
+        section[id] { scroll-margin-top: 7rem; }
+        section[id] > .container { max-width: 1180px; }
+        .section-title { text-align: left !important; letter-spacing: -0.04em; }
+        .section-title::before {
+            content: '//';
+            color: var(--acid);
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 0.45em;
+            letter-spacing: 0;
+            margin-right: 0.65rem;
+            vertical-align: middle;
+        }
+
+        .skill-pill {
+            border-radius: 0.45rem;
+            background: rgba(100, 227, 192, 0.07);
+            border-color: rgba(100, 227, 192, 0.2);
+            color: #ccece4;
+        }
+
+        .skill-pill:hover { background: var(--acid); color: var(--ink); border-color: var(--acid); box-shadow: none; }
+        .gradient-text {
+            background: none;
+            color: var(--acid);
+            -webkit-text-fill-color: currentColor;
+            animation: none;
+        }
+        .text-blue-400, .text-purple-400, .text-indigo-400, .text-blue-300,
+        .text-green-400, .text-teal-400, .text-cyan-400, .text-pink-400,
+        .text-red-400, .text-orange-400 { color: var(--acid) !important; }
+        .bg-blue-500, .bg-indigo-500, .bg-purple-500 { background-color: var(--acid) !important; }
+
+        /* One visual language for skill and project icon tiles */
+        #skills [class*="bg-gradient-to-br"],
+        #projects [class*="bg-gradient-to-br"] {
+            background: linear-gradient(145deg, rgba(100, 227, 192, 0.2), rgba(100, 227, 192, 0.055)) !important;
+            border: 1px solid rgba(100, 227, 192, 0.28);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 12px 32px rgba(0, 0, 0, 0.18) !important;
+        }
+
+        #skills [class*="bg-gradient-to-br"] i,
+        #projects [class*="bg-gradient-to-br"] i { color: var(--acid) !important; }
+
+        /* Normalize legacy timeline category colors */
+        #experience .timeline-item > div:first-child {
+            background: linear-gradient(to bottom, var(--acid), rgba(100, 227, 192, 0.08)) !important;
+            opacity: 0.72 !important;
+        }
+
+        #experience .timeline-dot {
+            background: var(--acid) !important;
+            border: 3px solid var(--ink);
+            box-shadow: 0 0 0 1px rgba(100, 227, 192, 0.42), 0 0 22px rgba(100, 227, 192, 0.28) !important;
+        }
+
+        /* Consistent project action icons */
+        #projects .social-icon {
+            display: inline-grid;
+            place-items: center;
+            width: 3rem;
+            height: 3rem;
+            padding: 0 !important;
+            background: rgba(100, 227, 192, 0.055) !important;
+            border: 1px solid rgba(100, 227, 192, 0.25) !important;
+            color: var(--acid) !important;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        }
+
+        #projects .social-icon:hover {
+            background: var(--acid) !important;
+            color: var(--ink) !important;
+            border-color: var(--acid) !important;
+            transform: translateY(-2px);
+        }
+
+        #projects a[class*="bg-gradient-to-r"],
+        #contact a[class*="bg-gradient-to-r"] {
+            background: var(--acid) !important;
+            color: var(--ink) !important;
+            box-shadow: none !important;
+        }
+        ::selection { background: var(--acid); color: var(--ink); }
+
+        @media (max-width: 900px) {
+            .site-nav .nav-links { display: none; }
+            .hero-grid { grid-template-columns: 1fr; padding-top: 9rem; }
+            .hero-title { font-size: clamp(4rem, 18vw, 7rem); }
+            .profile-stage { width: min(82%, 390px); margin: 0 auto; }
+            .hero-metrics { grid-template-columns: 1fr; }
+            .label-one { right: -0.5rem; }
+            .label-two { left: -0.5rem; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+        }
     </style>
 </head>
 
 <body class="bg-gray-900 text-white">
+    <nav class="site-nav" aria-label="Primary navigation">
+        <div class="flex items-center justify-between px-4 py-3 md:px-5">
+            <a href="#top" class="flex items-center gap-3" aria-label="Back to top">
+                <span class="nav-mark">VG</span>
+                <span class="hidden sm:block text-sm font-medium tracking-wide text-gray-200">Vaibhav Goswami</span>
+            </a>
+            <div class="nav-links flex items-center gap-8">
+                <a class="nav-link" href="#about">About</a>
+                <a class="nav-link" href="#skills">Stack</a>
+                <a class="nav-link" href="#experience">Journey</a>
+                <a class="nav-link" href="#projects">Projects</a>
+            </div>
+            <a href="#contact" class="primary-cta py-2 px-4">Let’s talk <span aria-hidden="true">↗</span></a>
+        </div>
+    </nav>
+
     <!-- Hero Section -->
-    <section class="min-h-screen gradient-bg flex items-center justify-center relative pt-20 overflow-hidden">
+    <section id="top" class="min-h-screen gradient-bg relative overflow-hidden">
         <div class="grain-overlay"></div>
-        <!-- Ambient Background Glows -->
-        <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-blue-500/20 rounded-full blur-3xl animate-pulse"></div>
-        <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-purple-500/20 rounded-full blur-3xl animate-pulse"
-            style="animation-delay: 2s;"></div>
-
-        <div class="container mx-auto px-6 z-10 pb-16">
-            <div class="flex flex-col items-center text-center hero-content">
-                <div class="profile-wrapper mb-10">
-                    <img src="images/profilepic.jpg" alt="Vaibhav Goswami"
-                        class="rounded-full border-2 border-white/10 w-32 h-32 md:w-48 md:h-48 object-cover relative z-10 transition-transform duration-500 hover:scale-105">
-                </div>
-
-                <h1 class="text-6xl md:text-8xl font-bold mb-6 tracking-tighter text-white drop-shadow-lg">
-                    Vaibhav <span class="gradient-text">Goswami</span>
-                </h1>
-
-                <div class="h-12 mb-10 flex items-center justify-center">
-                    <span class="text-2xl md:text-4xl font-light typing-container text-blue-200"
-                        id="typing-text"></span>
-                </div>
-
-                <p class="text-lg md:text-xl max-w-3xl mb-8 leading-relaxed text-gray-300 font-light reveal stagger-1">
-                    Leading the <span class="text-white font-medium border-b border-blue-400/30 pb-0.5">Generative AI
-                        Platform</span> at Thomson Reuters.
-                    Orchestrating multi-LLM systems for <span class="text-white font-medium">20,000+ users</span>.
+        <div class="hero-grid relative z-10">
+            <div>
+                <div class="eyebrow reveal"><span class="status-dot"></span> Warsaw · Systems online</div>
+                <h1 class="hero-title reveal stagger-1">Vaibhav <span>Goswami</span></h1>
+                <div class="hero-role reveal stagger-2"><span id="typing-text"></span></div>
+                <p class="hero-summary reveal stagger-2">
+                    I build the infrastructure behind intelligent products—<strong>reliable ML platforms, production AI systems,</strong>
+                    and developer experiences that make complex models feel simple.
                 </p>
-
-                <div class="flex space-x-6 reveal stagger-2">
-                    <a href="https://github.com/bluekap" target="_blank" rel="noopener noreferrer"
-                        class="social-icon bg-glass p-4 rounded-full text-gray-300 hover:text-white hover:bg-white/10 transition-all group">
-                        <i class="fab fa-github text-2xl group-hover:scale-110 transition-transform"></i>
-                    </a>
-                    <a href="https://www.linkedin.com/in/vaibhav-goswami3/" target="_blank" rel="noopener noreferrer"
-                        class="social-icon bg-glass p-4 rounded-full text-gray-300 hover:text-blue-400 hover:bg-white/10 transition-all group">
-                        <i class="fab fa-linkedin text-2xl group-hover:scale-110 transition-transform"></i>
-                    </a>
-                    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=vabg96@gmail.com" target="_blank"
-                        rel="noopener noreferrer"
-                        class="social-icon bg-glass p-4 rounded-full text-gray-300 hover:text-red-400 hover:bg-white/10 transition-all group">
-                        <i class="fas fa-envelope text-2xl group-hover:scale-110 transition-transform"></i>
-                    </a>
+                <div class="hero-actions reveal stagger-3">
+                    <a href="#projects" class="primary-cta">Explore my work <span aria-hidden="true">↓</span></a>
+                    <a href="resume/Resume.pdf" target="_blank" rel="noopener noreferrer" class="secondary-cta">Résumé <span aria-hidden="true">↗</span></a>
+                    <a href="https://github.com/bluekap" target="_blank" rel="noopener noreferrer" class="secondary-cta" aria-label="GitHub"><i class="fab fa-github"></i></a>
                 </div>
+                <div class="hero-metrics reveal stagger-3" aria-label="Career highlights">
+                    <div class="metric"><strong>20K+</strong><span>Platform users</span></div>
+                    <div class="metric"><strong>10+</strong><span>Engineers mentored</span></div>
+                    <div class="metric"><strong>5</strong><span>Featured builds</span></div>
+                </div>
+            </div>
+            <div class="profile-stage reveal stagger-2">
+                <div class="signal-line"></div>
+                <div class="profile-frame">
+                    <img src="images/profilepic.jpg" alt="Vaibhav Goswami">
+                </div>
+                <div class="floating-label label-one">CURRENT_NODE<strong>BOLT / WAW</strong></div>
+                <div class="floating-label label-two">SPECIALTY<strong>ML PLATFORM</strong></div>
             </div>
         </div>
     </section>
@@ -335,7 +681,7 @@
 
         // Advanced typing animation
         const phrases = [
-            'Generative AI Platform Lead',
+            'Senior ML Platform Engineer',
             'AI Solutions Architect',
             'Python Developer',
             'Cloud Infrastructure Specialist',
@@ -399,11 +745,11 @@
                             access</span> to cutting-edge technology at enterprise scale.
                     </p>
                     <p class="text-lg md:text-xl leading-relaxed mb-8 text-gray-300 font-light">
-                        The platform I lead unifies access to frontier models — <span
+                        At Thomson Reuters, I helped build a platform that unified access to frontier models — <span
                             class="text-purple-400 font-medium">Claude, GPT, Gemini, and Llama</span> — alongside <span
                             class="text-purple-400 font-medium">custom fine-tuned models deployed on SageMaker</span>,
                         enabling non-technical professionals to build sophisticated AI workflows without writing a
-                        single line of code. This work was recently featured on <span
+                        single line of code. That work was featured on <span
                             class="gradient-text font-medium">AWS's Machine Learning Blog</span> as a case study in
                         enterprise AI architecture.
                     </p>
@@ -588,8 +934,29 @@
         <div class="container mx-auto px-6 relative z-10">
             <h2 class="text-4xl md:text-5xl font-bold text-center mb-20 section-title reveal">Professional Journey</h2>
             <div class="max-w-6xl mx-auto">
-                <!-- Thomson Reuters -->
+                <!-- Bolt -->
                 <div class="relative pl-8 pb-16 timeline-item reveal stagger-1">
+                    <div
+                        class="absolute left-0 top-0 w-0.5 h-full bg-gradient-to-b from-blue-500 to-indigo-500 opacity-50">
+                    </div>
+                    <div
+                        class="absolute w-4 h-4 bg-blue-500 rounded-full -left-[7px] top-0 timeline-dot shadow-[0_0_15px_rgba(59,130,246,0.5)]">
+                    </div>
+                    <div class="bg-glass rounded-3xl p-8 md:p-10 ml-8 card-hover border border-white/5">
+                        <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-6">
+                            <div>
+                                <h3 class="text-2xl md:text-3xl font-bold mb-2 text-white">Senior ML Platform Engineer</h3>
+                                <p class="text-blue-400 text-lg font-medium">Bolt</p>
+                            </div>
+                            <span
+                                class="text-gray-400 mt-2 md:mt-0 text-sm md:text-base font-light px-3 py-1 bg-white/5 rounded-full">July
+                                2026 - Present · Warsaw, Poland</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Thomson Reuters -->
+                <div class="relative pl-8 pb-16 timeline-item reveal stagger-2">
                     <div
                         class="absolute left-0 top-0 w-0.5 h-full bg-gradient-to-b from-blue-500 to-indigo-500 opacity-50">
                     </div>
@@ -605,7 +972,7 @@
                             </div>
                             <span
                                 class="text-gray-400 mt-2 md:mt-0 text-sm md:text-base font-light px-3 py-1 bg-white/5 rounded-full">June
-                                2022 - Present</span>
+                                2022 - June 2026</span>
                         </div>
                         <ul class="space-y-4 text-gray-300">
                             <li class="flex items-start">
@@ -1288,8 +1655,8 @@
                 <a href="#projects" class="hover:text-blue-400 transition-colors">Projects</a>
                 <a href="#contact" class="hover:text-blue-400 transition-colors">Contact</a>
             </div>
-            <p class="text-xs font-light tracking-wider opacity-60">&copy; 2025 Vaibhav Goswami. Crafted with care &
-                code.</p>
+            <p class="text-xs font-light tracking-wider opacity-60">&copy; 2026 Vaibhav Goswami. Built with care &
+                curiosity.</p>
         </div>
     </footer>
 
