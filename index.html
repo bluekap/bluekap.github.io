@@ -3,7 +3,8 @@
 
 <head>
     <meta charset="utf-8">
-    <title>Vaibhav Goswami | Senior ML Platform Engineer</title>
+    <title>Vaibhav Goswami | Senior Software Engineer, ML Platform @ Bolt</title>
+    <meta name="description" content="Vaibhav Goswami, Senior Software Engineer on the ML Platform team at Bolt. LLM serving with vLLM, LLM gateways, and self-hosting and fine-tuning large language models.">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="icon" type="image/png" href="favicon.png">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css" rel="stylesheet">
@@ -379,6 +380,7 @@
 
         .hero-title {
             font-size: clamp(4.5rem, 10.5vw, 9.5rem);
+            font-weight: 700;
             line-height: 0.79;
             letter-spacing: -0.07em;
             margin: 2rem 0 2.2rem;
@@ -400,6 +402,7 @@
 
         .hero-summary {
             max-width: 37rem;
+            margin-top: 1rem;
             color: var(--muted);
             font-size: 1.06rem;
             line-height: 1.8;
@@ -611,6 +614,172 @@
         }
         ::selection { background: var(--acid); color: var(--ink); }
 
+
+        /* ---- Polish pass: rhythm, hierarchy and the current role ---- */
+        h1, h2, h3 { text-wrap: balance; }
+        p { text-wrap: pretty; }
+
+        a:focus-visible, button:focus-visible {
+            outline: 2px solid var(--acid);
+            outline-offset: 3px;
+            border-radius: 0.5rem;
+        }
+
+        /* Numbered section kicker instead of a bare "//" */
+        body { counter-reset: section; }
+        .section-title { counter-increment: section; }
+        .section-title::before {
+            content: counter(section, decimal-leading-zero) ' /';
+            display: block;
+            margin: 0 0 0.9rem;
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 0.22em;
+            color: var(--acid);
+            vertical-align: baseline;
+        }
+        .section-lede {
+            text-align: left !important;
+            margin-left: 0 !important;
+            max-width: 40rem;
+        }
+
+        /* Tailwind 2 has no blur-[80px]; the blobs rendered as hard discs */
+        .section-glow { display: none; }
+
+        /* Scroll progress + active nav link */
+        .scroll-progress {
+            position: absolute;
+            left: 1.5rem;
+            right: 1.5rem;
+            bottom: -1px;
+            height: 2px;
+            border-radius: 2px;
+            background: linear-gradient(90deg, var(--acid), rgba(100, 227, 192, 0.25));
+            transform-origin: left center;
+            transform: scaleX(0);
+            transition: transform 80ms linear;
+        }
+        .nav-link { position: relative; padding: 0.35rem 0; }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -2px;
+            height: 1px;
+            background: var(--acid);
+            transform: scaleX(0);
+            transition: transform 220ms ease;
+        }
+        .nav-link:hover::after, .nav-link.is-active::after { transform: scaleX(1); }
+        .nav-link.is-active { color: var(--paper); }
+
+        /* Timeline: centre the dots on the rail (Tailwind 2 has no -left-[7px]) */
+        #experience .timeline-dot { left: -7px; }
+        #experience .timeline-item > div:first-child { left: 0; }
+        .timeline-current .timeline-dot { animation: statusPulse 2.4s ease-in-out infinite; }
+
+        .job-card { position: relative; overflow: hidden; }
+        .job-card-current {
+            border-color: rgba(100, 227, 192, 0.3) !important;
+            background:
+                radial-gradient(120% 80% at 100% 0%, rgba(100, 227, 192, 0.1), transparent 55%),
+                linear-gradient(145deg, rgba(16, 25, 33, 0.96), rgba(10, 16, 23, 0.96));
+        }
+        .job-card-current::before {
+            content: '';
+            position: absolute;
+            inset: 0 0 auto 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--acid), transparent 70%);
+        }
+
+        .now-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            margin-bottom: 0.9rem;
+            padding: 0.3rem 0.75rem 0.3rem 0.6rem;
+            border: 1px solid rgba(100, 227, 192, 0.3);
+            border-radius: 999px;
+            background: rgba(100, 227, 192, 0.08);
+            color: var(--acid-soft);
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+        }
+        .now-badge .status-dot { width: 0.45rem; height: 0.45rem; }
+
+        .company-team { color: #9fb5ae; font-weight: 400; }
+
+        .date-pill {
+            white-space: nowrap;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(255, 255, 255, 0.03);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .job-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1.75rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .job-tags .skill-pill { padding: 0.35rem 0.8rem; font-size: 0.8rem; }
+
+        .now-card {
+            position: relative;
+            margin-bottom: 2.25rem;
+            padding: 1.5rem 1.6rem;
+            border: 1px solid rgba(100, 227, 192, 0.22);
+            border-left: 3px solid var(--acid);
+            border-radius: 1rem;
+            background: rgba(100, 227, 192, 0.045);
+        }
+
+        /* Experience bullets: smaller, quieter markers */
+        #experience li > span:first-child {
+            flex: 0 0 auto;
+            width: 6px;
+            height: 6px;
+            margin-top: 0.7rem;
+            border-radius: 50%;
+            font-size: 0;
+            background: var(--acid);
+            box-shadow: 0 0 0 3px rgba(100, 227, 192, 0.12);
+        }
+
+        /* Project feature lists already lead with an emoji; drop the duplicate dot */
+        #projects .grid > .flex.items-start > span:first-child { display: none; }
+
+        /* Big cards lift less, so long sections don't jump around */
+        #projects .bg-glass:hover, #about .bg-glass:hover, #experience .bg-glass:hover { transform: translateY(-2px); }
+
+        /* Contact + footer follow the same accent */
+        #contact a[href$="Resume.pdf"] {
+            background: var(--acid) !important;
+            color: var(--ink) !important;
+            border-radius: 999px;
+            font-weight: 600;
+            box-shadow: 0 12px 40px rgba(100, 227, 192, 0.18) !important;
+        }
+        #contact .social-icon:hover { color: var(--acid) !important; border-color: rgba(100, 227, 192, 0.35); }
+        footer a:hover { color: var(--acid) !important; }
+        #contact .section-title { text-align: center !important; }
+
+        /* Tailwind 2 (no JIT) never generated these opacity utilities, so
+           borders fell back to bright grey. Define them once here. */
+        .border-white\/5 { border-color: rgba(255, 255, 255, 0.06) !important; }
+        .border-white\/10 { border-color: rgba(255, 255, 255, 0.1) !important; }
+        .bg-white\/5 { background-color: rgba(255, 255, 255, 0.04); }
+        .bg-black\/20 { background-color: rgba(0, 0, 0, 0.2); }
+        .hover\:bg-white\/10:hover { background-color: rgba(255, 255, 255, 0.08); }
+
         @media (max-width: 900px) {
             .site-nav .nav-links { display: none; }
             .hero-grid { grid-template-columns: 1fr; padding-top: 9rem; }
@@ -619,6 +788,13 @@
             .hero-metrics { grid-template-columns: 1fr; }
             .label-one { right: -0.5rem; }
             .label-two { left: -0.5rem; }
+            .date-pill { white-space: normal; }
+        }
+
+        @media (max-width: 640px) {
+            #experience .timeline-item { padding-left: 1.25rem; }
+            #experience .job-card, #experience .bg-glass { margin-left: 0.75rem; padding: 1.5rem; }
+            .now-card { padding: 1.25rem; }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -642,6 +818,7 @@
             </div>
             <a href="#contact" class="primary-cta py-2 px-4">Let’s talk <span aria-hidden="true">↗</span></a>
         </div>
+        <div class="scroll-progress" aria-hidden="true"></div>
     </nav>
 
     <!-- Hero Section -->
@@ -649,12 +826,13 @@
         <div class="grain-overlay"></div>
         <div class="hero-grid relative z-10">
             <div>
-                <div class="eyebrow reveal"><span class="status-dot"></span> Warsaw · Systems online</div>
+                <div class="eyebrow reveal"><span class="status-dot"></span> Now · Senior Software Engineer at Bolt</div>
                 <h1 class="hero-title reveal stagger-1">Vaibhav <span>Goswami</span></h1>
                 <div class="hero-role reveal stagger-2"><span id="typing-text"></span></div>
                 <p class="hero-summary reveal stagger-2">
-                    I build the infrastructure behind intelligent products—<strong>reliable ML platforms, production AI systems,</strong>
-                    and developer experiences that make complex models feel simple.
+                    I'm on the <strong>ML Platform team at Bolt</strong>, working on LLM serving with
+                    <strong>vLLM</strong>, an <strong>LLM gateway</strong>, and <strong>self-hosting and fine-tuning</strong>
+                    large language models.
                 </p>
                 <div class="hero-actions reveal stagger-3">
                     <a href="#projects" class="primary-cta">Explore my work <span aria-hidden="true">↓</span></a>
@@ -673,7 +851,7 @@
                     <img src="images/profilepic.jpg" alt="Vaibhav Goswami">
                 </div>
                 <div class="floating-label label-one">CURRENT_NODE<strong>BOLT / WAW</strong></div>
-                <div class="floating-label label-two">SPECIALTY<strong>ML PLATFORM</strong></div>
+                <div class="floating-label label-two">TEAM<strong>ML PLATFORM</strong></div>
             </div>
         </div>
     </section>
@@ -698,9 +876,29 @@
             revealElements.forEach(el => observer.observe(el));
         });
 
+        // Scroll progress + active nav link
+        (() => {
+            const bar = document.querySelector('.scroll-progress');
+            const links = [...document.querySelectorAll('.nav-link')];
+            const sections = links.map(l => document.querySelector(l.getAttribute('href'))).filter(Boolean);
+            let ticking = false;
+            const update = () => {
+                const max = document.documentElement.scrollHeight - innerHeight;
+                if (bar) bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+                let current = null;
+                sections.forEach(sec => { if (sec.getBoundingClientRect().top < innerHeight * 0.35) current = sec.id; });
+                links.forEach(l => l.classList.toggle('is-active', l.getAttribute('href') === '#' + current));
+                ticking = false;
+            };
+            addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+            addEventListener('DOMContentLoaded', update);
+        })();
+
         // Advanced typing animation
         const phrases = [
-            'Senior ML Platform Engineer',
+            'Senior Software Engineer @ Bolt',
+            'ML Platform Engineer',
+            'LLM Serving & Inference',
             'AI Solutions Architect',
             'Python Developer',
             'Cloud Infrastructure Specialist',
@@ -763,8 +961,18 @@
                         I architect and build AI systems that <span class="text-blue-400 font-medium">democratize
                             access</span> to cutting-edge technology at enterprise scale.
                     </p>
+                    <div class="now-card">
+                        <span class="now-badge"><span class="status-dot"></span>Now</span>
+                        <p class="text-lg md:text-xl leading-relaxed text-gray-300 font-light">
+                            I'm a <span class="text-white font-medium">Senior Software Engineer at Bolt</span> on the
+                            <span class="text-blue-400 font-medium">ML Platform team</span>, working with
+                            <span class="text-blue-400 font-medium">vLLM</span>, our
+                            <span class="text-blue-400 font-medium">LLM gateway</span>, and the
+                            <span class="text-blue-400 font-medium">self-hosting and fine-tuning of large language models</span>.
+                        </p>
+                    </div>
                     <p class="text-lg md:text-xl leading-relaxed mb-8 text-gray-300 font-light">
-                        At Thomson Reuters, I helped build a platform that unified access to frontier models — <span
+                        Before that, at Thomson Reuters, I helped build a platform that unified access to frontier models — <span
                             class="text-purple-400 font-medium">Claude, GPT, Gemini, and Llama</span> — alongside <span
                             class="text-purple-400 font-medium">custom fine-tuned models deployed on SageMaker</span>,
                         enabling non-technical professionals to build sophisticated AI workflows without writing a
@@ -776,6 +984,10 @@
                     <div class="mb-8">
                         <h3 class="text-xl font-semibold text-white mb-6">Technical Focus</h3>
                         <ul class="space-y-3 text-gray-300 font-light">
+                            <li class="flex items-center"><span class="text-blue-400 mr-3">▸</span> LLM serving
+                                and inference with vLLM</li>
+                            <li class="flex items-center"><span class="text-purple-400 mr-3">▸</span> Self-hosting
+                                and fine-tuning large language models</li>
                             <li class="flex items-center"><span class="text-blue-400 mr-3">▸</span> Python-first
                                 architecture and design</li>
                             <li class="flex items-center"><span class="text-purple-400 mr-3">▸</span> LLM integration &
@@ -802,14 +1014,14 @@
 
     <!-- Skills Section -->
     <section id="skills" class="py-32 relative overflow-hidden">
-        <div class="absolute inset-0 opacity-10">
+        <div class="section-glow absolute inset-0 opacity-10">
             <div class="absolute top-20 left-10 w-72 h-72 bg-blue-500 rounded-full filter blur-[80px]"></div>
             <div class="absolute bottom-20 right-10 w-96 h-96 bg-purple-500 rounded-full filter blur-[80px]"></div>
         </div>
 
         <div class="container mx-auto px-6 relative z-10">
             <h2 class="text-4xl md:text-5xl font-bold text-center mb-6 section-title reveal">Technical Expertise</h2>
-            <p class="text-center text-gray-400 mb-16 max-w-2xl mx-auto font-light reveal stagger-1">
+            <p class="section-lede text-center text-gray-400 mb-16 max-w-2xl mx-auto font-light reveal stagger-1">
                 Building enterprise-scale AI platforms with modern cloud infrastructure and cutting-edge technologies
             </p>
 
@@ -930,6 +1142,10 @@
             <div class="bg-glass rounded-3xl p-8 md:p-10 max-w-6xl mx-auto border border-white/5 reveal">
                 <h3 class="text-xl font-bold mb-8 text-center text-gray-300">Additional Technologies & Tools</h3>
                 <div class="flex flex-wrap justify-center gap-4">
+                    <span class="skill-pill hover:bg-white/10 cursor-default">vLLM</span>
+                    <span class="skill-pill hover:bg-white/10 cursor-default">LLM Gateway</span>
+                    <span class="skill-pill hover:bg-white/10 cursor-default">LLM Fine-tuning</span>
+                    <span class="skill-pill hover:bg-white/10 cursor-default">Self-hosted LLMs</span>
                     <span class="skill-pill hover:bg-white/10 cursor-default">Keras</span>
                     <span class="skill-pill hover:bg-white/10 cursor-default">Flask</span>
                     <span class="skill-pill hover:bg-white/10 cursor-default">Scikit-learn</span>
@@ -951,28 +1167,58 @@
     <!-- Experience Timeline -->
     <section id="experience" class="py-32 relative">
         <div class="container mx-auto px-6 relative z-10">
-            <h2 class="text-4xl md:text-5xl font-bold text-center mb-20 section-title reveal">Professional Journey</h2>
+            <h2 class="text-4xl md:text-5xl font-bold text-center mb-16 section-title reveal">Professional Journey</h2>
             <div class="max-w-6xl mx-auto">
                 <!-- Bolt -->
-                <div class="relative pl-8 pb-16 timeline-item reveal stagger-1">
+                <div class="relative pl-8 pb-16 timeline-item timeline-current reveal stagger-1">
                     <div
                         class="absolute left-0 top-0 w-0.5 h-full bg-gradient-to-b from-blue-500 to-indigo-500 opacity-50">
                     </div>
                     <div
                         class="absolute w-4 h-4 bg-blue-500 rounded-full -left-[7px] top-0 timeline-dot shadow-[0_0_15px_rgba(59,130,246,0.5)]">
                     </div>
-                    <div class="bg-glass rounded-3xl p-8 md:p-10 ml-8 card-hover border border-white/5">
+                    <div class="bg-glass job-card job-card-current rounded-3xl p-8 md:p-10 ml-8 card-hover border border-white/5">
                         <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-6">
                             <div>
-                                <h3 class="text-2xl md:text-3xl font-bold mb-2 text-white">Senior ML Platform Engineer</h3>
+                                <span class="now-badge"><span class="status-dot"></span>Current role</span>
+                                <h3 class="text-2xl md:text-3xl font-bold mb-2 text-white">Senior Software Engineer</h3>
                                 <div class="company-lockup">
                                     <img class="company-logo" src="https://www.google.com/s2/favicons?domain=bolt.eu&amp;sz=128" alt="Bolt logo" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">
-                                    <p class="text-blue-400 text-lg font-medium">Bolt</p>
+                                    <p class="text-blue-400 text-lg font-medium">Bolt <span class="company-team">· ML Platform team</span></p>
                                 </div>
                             </div>
                             <span
-                                class="text-gray-400 mt-2 md:mt-0 text-sm md:text-base font-light px-3 py-1 bg-white/5 rounded-full">July
+                                class="date-pill text-gray-400 mt-2 md:mt-0 text-sm md:text-base font-light px-3 py-1 bg-white/5 rounded-full">July
                                 2026 - Present · Warsaw, Poland</span>
+                        </div>
+                        <ul class="space-y-4 text-gray-300">
+                            <li class="flex items-start">
+                                <span class="text-blue-400 mr-3 mt-1.5 text-xs">●</span>
+                                <span class="font-light leading-relaxed">Part of Bolt's <span
+                                        class="text-white font-medium">ML Platform</span> team.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-blue-400 mr-3 mt-1.5 text-xs">●</span>
+                                <span class="font-light leading-relaxed">Serving large language models with <span
+                                        class="text-white font-medium">vLLM</span>.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-blue-400 mr-3 mt-1.5 text-xs">●</span>
+                                <span class="font-light leading-relaxed">Working on the <span
+                                        class="text-white font-medium">LLM gateway</span>.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-blue-400 mr-3 mt-1.5 text-xs">●</span>
+                                <span class="font-light leading-relaxed"><span class="text-white font-medium">Self-hosting
+                                        and fine-tuning</span> large language models in-house.</span>
+                            </li>
+                        </ul>
+                        <div class="job-tags">
+                            <span class="skill-pill">vLLM</span>
+                            <span class="skill-pill">LLM Gateway</span>
+                            <span class="skill-pill">Self-hosted LLMs</span>
+                            <span class="skill-pill">Fine-tuning</span>
+                            <span class="skill-pill">ML Platform</span>
                         </div>
                     </div>
                 </div>
@@ -1682,7 +1928,7 @@
 
     <footer class="py-12 bg-black/20 text-gray-500 border-t border-white/5 backdrop-blur-sm relative z-10">
         <div class="container mx-auto px-6 text-center space-y-6">
-            <div class="flex justify-center space-x-8 text-sm font-medium tracking-wide">
+            <div class="flex flex-wrap justify-center gap-x-8 gap-y-3 text-sm font-medium tracking-wide">
                 <a href="#about" class="hover:text-blue-400 transition-colors">About</a>
                 <a href="#skills" class="hover:text-blue-400 transition-colors">Skills</a>
                 <a href="#experience" class="hover:text-blue-400 transition-colors">Experience</a>
